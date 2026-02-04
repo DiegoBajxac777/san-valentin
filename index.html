@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💘</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .heart {
+      font-size: 80px;
+      animation: latido 1s infinite;
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background: #e63946;
+      color: white;
+      left: 30px;
+    }
+
+    #no {
+      background: #adb5bd;
+      color: white;
+      right: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>¿Quieres ser mi San Valentín?</h1>
+    <div class="heart">❤️</div>
+
+    <div class="buttons">
+      <button id="yes" onclick="aceptar()">Sí</button>
+      <button id="no" onmouseover="moverNo()">No</button>
+    </div>
+  </div>
+
+  <script>
+    function aceptar() {
+      alert("💖 ¡Sabía que dirías que sí! 💖");
+    }
+
+    function moverNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+
+</body>
+</html>
